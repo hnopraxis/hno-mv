@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HNO-Honorarrechner MV 2027</title>
+<style>
+:root{--bg:#f7fafa;--card:#fff;--ink:#17354d;--mut:#526575;--line:#d5e2e5;--acc:#007e85;--acc2:#c9822b;--soft:#eef4f5;--bad:#a5432b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1b24;--card:#16262f;--ink:#e6eef2;--mut:#9fb3bf;--line:#2a3f4b;--acc:#4fc1c8;--acc2:#e3a652;--soft:#1b303b;--bad:#e58a73}}
+:root[data-theme="dark"]{--bg:#0f1b24;--card:#16262f;--ink:#e6eef2;--mut:#9fb3bf;--line:#2a3f4b;--acc:#4fc1c8;--acc2:#e3a652;--soft:#1b303b;--bad:#e58a73}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Aptos,"Segoe UI",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:26px;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 20px;max-width:70ch}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin-bottom:16px}
+.card h2{font-size:17px;margin:0 0 10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0}
+.row label{flex:1;min-width:0}
+.row small{display:block;color:var(--mut);font-size:13px}
+input[type=number]{width:120px;padding:7px 8px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:inherit;text-align:right}
+input[type=range]{width:100%;accent-color:var(--acc)}
+input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.chk{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
+.chk input{margin-top:5px;accent-color:var(--acc)}
+.chk span small{color:var(--mut)}
+.res{position:sticky;top:12px}
+.big{font-size:34px;font-weight:700;color:var(--acc);line-height:1.1}
+.tbl{width:100%;border-collapse:collapse;margin-top:10px}
+.tbl td{padding:6px 0;border-top:1px solid var(--line)}
+.tbl td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl .m td{color:var(--mut)}
+.tbl .t td{font-weight:700;border-top:2px solid var(--ink)}
+.bar{display:flex;height:14px;border-radius:3px;overflow:hidden;margin:12px 0 4px;background:var(--soft)}
+.bar i{display:block;height:100%}
+.leg{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 14px}
+.leg b{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+.note{background:var(--soft);border-left:3px solid var(--acc2);padding:10px 12px;font-size:14px;color:var(--mut);border-radius:0 4px 4px 0;margin-top:12px}
+.warn{color:var(--bad);font-weight:600}
+ul.s{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>HNO-Honorarrechner für Mecklenburg-Vorpommern</h1>
+<p class="sub">Modellrechnung nach dem HVM der KVMV ab 01.01.2027 (Beschluss der Vertreterversammlung vom 14.11.2026), Arztgruppe 108 HNO. Alle Berechnungen laufen im Browser, es werden keine Daten übertragen.</p>
+
+<div class="grid">
+<div>
+ <div class="card">
+  <h2>Behandlungsfälle je Quartal</h2>
+  <div class="row"><label for="n0">Versicherte bis 5 Jahre<small>RLV-Fallwert 37,52 €</small></label><input type="number" id="n0" value="80" min="0"></div>
+  <div class="row"><label for="n1">Versicherte 6 bis 59 Jahre<small>RLV-Fallwert 34,34 €</small></label><input type="number" id="n1" value="1000" min="0"></div>
+  <div class="row"><label for="n2">Versicherte ab 60 Jahren<small>RLV-Fallwert 32,49 €</small></label><input type="number" id="n2" value="600" min="0"></div>
+  <div class="row"><label for="nd">Ärzte der Praxis (HNO)<small>Die Fallzahlstaffel gilt je Arzt</small></label><input type="number" id="nd" value="1" min="1" step="1"></div>
+  <div class="row"><label for="zu">Zuschlag auf das RLV in Prozent<small>10 % bei fachgleicher BAG, sonst nach Kooperationsgrad (§ 6 Nr. 1 d)</small></label><input type="number" id="zu" value="0" min="0" max="40"></div>
+ </div>
+
+ <div class="card">
+  <h2>Leistungsanforderung je Quartal in Euro</h2>
+  <div class="row"><label for="rq">Leistungen im RLV<small>bewertet zum Punktwert, den Sie im Honorarbescheid sehen</small></label><input type="number" id="rq" value="62000" min="0" step="500"></div>
+  <div class="row"><label for="qq">Leistungen in den QZV (zusammen)</label><input type="number" id="qq" value="3000" min="0" step="100"></div>
+  <div class="row"><label for="hy">Hyposensibilisierung (frei, zum Punktwert)</label><input type="number" id="hy" value="2000" min="0" step="100"></div>
+  <div class="row"><label for="hg">Hörgeräteversorgung (frei, floatend)</label><input type="number" id="hg" value="1500" min="0" step="100"></div>
+  <div class="row"><label for="pf">Fachärztliche Grundversorgung 09220 und Zuschläge<small>floatend, aus eigenem Grundbetrag</small></label><input type="number" id="pf" value="9000" min="0" step="100"></div>
+  <div class="row"><label for="eg">Extrabudgetär, z. B. ambulantes Operieren</label><input type="number" id="eg" value="8000" min="0" step="500"></div>
+ </div>
+
+ <div class="card">
+  <h2>QZV, die Sie abrechnen dürfen</h2>
+  <div id="qzv"></div>
+  <div class="row"><label for="tl">Teilradiologie: Leistungsfälle<small>11,69 € je Leistungsfall</small></label><input type="number" id="tl" value="0" min="0"></div>
+ </div>
+
+ <div class="card">
+  <h2>Vergleich mit heute</h2>
+  <div class="row"><label for="a26">Auszahlung im aktuellen Quartal<small>aus dem Honorarbescheid, MGV und extrabudgetär zusammen, ohne Privatleistungen</small></label><input type="number" id="a26" value="0" min="0" step="500"></div>
+  <p style="color:var(--mut);font-size:14px;margin:6px 0 0">So rechnen Sie mit denselben Fällen wie heute: Den Leistungsbedarf bisheriger TSVG-Fälle (Neupatienten, Terminservicestelle, offene Sprechstunde) tragen Sie oben unter „Leistungen im RLV“ ein. Die TSVG-Zuschläge, die ePA-Befüllung und die Hygienezuschläge lassen Sie weg, bei „Extrabudgetär“ steht nur, was extrabudgetär bleibt, zum Beispiel ambulantes Operieren.</p>
+ </div>
+
+ <div class="card">
+  <h2>Annahmen, die der HVM offen lässt</h2>
+  <div class="row"><label for="pw">Punktwert (PWReg) in Cent<small>Orientierungswert 2027: 13,0207 Cent</small></label><input type="number" id="pw" value="13.0207" step="0.0001"></div>
+  <label for="pm">Punktwert der Mehrleistungen: <b id="pmv"></b> Cent<small style="display:block;color:var(--mut);font-size:13px">Der HVM legt nur Grenzen fest: mindestens 0,3 Cent, höchstens PWReg. Der Wert steht erst nach Quartalsende fest.</small></label>
+  <input type="range" id="pm" min="0.3" max="13.0207" step="0.1" value="1.5">
+  <div class="row"><label for="hq">Auszahlung Hörgeräteversorgung in Prozent</label><input type="number" id="hq" value="100" min="0" max="100"></div>
+  <div class="row"><label for="pq">Auszahlung Grundversorgung 09220 in Prozent</label><input type="number" id="pq" value="100" min="0" max="100"></div>
+ </div>
+</div>
+
+<div class="res">
+ <div class="card">
+  <h2>Ergebnis je Quartal</h2>
+  <div class="big" id="tot"></div>
+  <div id="perfall" style="color:var(--mut)"></div>
+  <div id="vgl"></div>
+  <div class="bar" id="bar"></div>
+  <div class="leg" id="leg"></div>
+  <table class="tbl" id="tbl"></table>
+  <div class="note" id="stufe"></div>
+ </div>
+ <div class="card">
+  <h2>Was ein zusätzlicher Fall bringt</h2>
+  <div id="grenz"></div>
+  <p style="color:var(--mut);font-size:14px;margin:8px 0 0">Annahme: Zusätzliche Fälle haben im Mittel dieselbe Fallstruktur und denselben Leistungsbedarf wie Ihre bisherigen.</p>
+ </div>
+ <div class="card">
+  <h2>Nicht abgebildet</h2>
+  <ul class="s">
+   <li>Praxisbesonderheiten auf Antrag (§ 6 Nr. 6) und Maßnahmen gegen Honorarverluste (§ 6 Nr. 7)</li>
+   <li>Mindestfallwert und Finanzausgleich zwischen den Altersklassen (§ 6 Nr. 3)</li>
+   <li>Rückführung der TSVG-Konstellationen in die MGV: laut HVM erst nach den noch ausstehenden Beschlüssen des Bewertungsausschusses</li>
+   <li>Hybrid-DRG, Selektivverträge und Honorarausgleichsfonds</li>
+  </ul>
+  <div class="note">Dies ist eine unverbindliche Modellrechnung und ersetzt keinen Honorarbescheid. Maßgeblich sind der HVM in der Fassung der KVMV und Ihr Bescheid.</div>
+ </div>
+</div>
+</div>
+</div>
+
+<script>
+var FW=[37.52,34.34,32.49], T1=1756,T2=2388,T3=2810, TL=11.69;
+var QZV=[["Allergologie (30100 ff.)",2.12,1],["Bronchoskopie (09315, 09316)",1.12,0],["Manuelle Medizin (30200, 30201)",0.52,0],["Kardiorespiratorische Polygraphie (30900)",1.45,0],["Objektive Audiometrie (09324, 09326)",0.85,1],["Psychosomatische Grundversorgung (35100, 35110)",0.79,0],["Sonographie I (33010)",0.93,1],["Sonographie II (33011, 33012)",0.40,1]];
+var $=function(i){return document.getElementById(i)};
+var q=$("qzv");
+QZV.forEach(function(z,i){var d=document.createElement("label");d.className="chk";d.innerHTML='<input type="checkbox" id="z'+i+'"'+(z[2]?" checked":"")+'><span>'+z[0]+' <small>'+z[1].toFixed(2).replace(".",",")+' € je Behandlungsfall</small></span>';q.appendChild(d)});
+function v(i){var x=parseFloat($(i).value);return isFinite(x)&&x>=0?x:0}
+function eur(x){return x.toLocaleString("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2})+" €"}
+function fac(f){if(f<=0)return 1;var a=Math.min(f,T1)+Math.max(0,Math.min(f,T2)-T1)*.75+Math.max(0,Math.min(f,T3)-T2)*.5;return a/f}
+function calc(s){
+ var n=[v("n0")*s,v("n1")*s,v("n2")*s],N=n[0]+n[1]+n[2],nd=Math.max(1,v("nd")),
+ base=n[0]*FW[0]+n[1]*FW[1]+n[2]*FW[2],fa=N/nd,fc=fac(fa),z=v("zu")/100,
+ rlvVol=base*fc*(1+z),staffLoss=base*(1+z)-rlvVol,
+ qzvVol=0;QZV.forEach(function(x,i){if($("z"+i).checked)qzvVol+=x[1]*N});qzvVol+=v("tl")*s*TL;
+ var rq=v("rq")*s,qq=v("qq")*s,rlvPaid=Math.min(rq,rlvVol),unused=Math.max(0,rlvVol-rq),
+ qOver=Math.max(0,qq-qzvVol),off=Math.min(qOver,unused),qPaid=Math.min(qq,qzvVol)+off,
+ pw=Math.max(.0001,v("pw")),pm=parseFloat($("pm").value),
+ mehr=(Math.max(0,rq-rlvVol)+qOver-off)*(pm/pw),
+ frei=(v("hy")+v("hg")*v("hq")/100)*s,pfg=v("pf")*s*v("pq")/100,egv=v("eg")*s;
+ return{N:N,fa:fa,fc:fc,rlvVol:rlvVol,qzvVol:qzvVol,staffLoss:staffLoss,rlvPaid:rlvPaid,qPaid:qPaid,mehr:mehr,frei:frei,pfg:pfg,egv:egv,
+ mehrRaw:Math.max(0,rq-rlvVol)+qOver-off,tot:rlvPaid+qPaid+mehr+frei+pfg+egv}
+}
+function run(){
+ $("pmv").textContent=parseFloat($("pm").value).toFixed(1).replace(".",",");
+ var r=calc(1);
+ $("tot").textContent=eur(r.tot);
+ $("perfall").textContent=r.N>0?"Rechnerisch "+eur(r.tot/r.N)+" je Behandlungsfall":"Bitte Fälle eintragen";
+ var parts=[["RLV und QZV",r.rlvPaid+r.qPaid,"var(--acc)"],["Mehrleistungen",r.mehr,"var(--acc2)"],["Freie Leistungen",r.frei,"#6fa8ad"],["Grundversorgung 09220",r.pfg,"#8a9fae"],["Extrabudgetär",r.egv,"#b9c7cf"]];
+ $("bar").innerHTML=parts.map(function(p){return '<i style="width:'+(r.tot>0?p[1]/r.tot*100:0)+'%;background:'+p[2]+'"></i>'}).join("");
+ $("leg").innerHTML=parts.map(function(p){return '<span><b style="background:'+p[2]+'"></b>'+p[0]+'</span>'}).join("");
+ var rows=[["RLV-Volumen"+(r.fc<1?" (nach Staffel)":""),r.rlvVol,0],["QZV-Volumen",r.qzvVol,0],["Ausgezahlt im RLV und in den QZV",r.rlvPaid+r.qPaid,0],["Mehrleistungen über dem Volumen (Leistungswert)",r.mehrRaw,1],["Davon ausgezahlt zum angenommenen Punktwert",r.mehr,0],["Freie Leistungen",r.frei,0],["Grundversorgung 09220 und Zuschläge",r.pfg,0],["Extrabudgetäre Leistungen",r.egv,0]];
+ var h=rows.map(function(x){return '<tr class="'+(x[2]?"m":"")+'"><td>'+x[0]+'</td><td>'+eur(x[1])+'</td></tr>'}).join("");
+ h+='<tr class="t"><td>Honorar gesamt</td><td>'+eur(r.tot)+'</td></tr>';
+ if(r.staffLoss>0.005)h+='<tr class="m"><td>Durch die Fallzahlstaffel nicht im RLV</td><td>'+eur(r.staffLoss)+'</td></tr>';
+ $("tbl").innerHTML=h;
+ var fa=r.fa,st;
+ if(fa<=T1)st="Sie liegen mit "+Math.round(fa).toLocaleString("de-DE")+" Fällen je Arzt unter der Staffelgrenze von "+T1.toLocaleString("de-DE")+" Fällen: alle Fälle zählen voll.";
+ else if(fa<=T2)st='<span class="warn">Stufe 1:</span> Fälle ab '+(T1+1).toLocaleString("de-DE")+' je Arzt zählen im RLV nur zu 75 %.';
+ else if(fa<=T3)st='<span class="warn">Stufe 2:</span> Fälle ab '+(T2+1).toLocaleString("de-DE")+' zählen nur zu 50 %.';
+ else st='<span class="warn">Stufe 3:</span> Fälle ab '+(T3+1).toLocaleString("de-DE")+' bringen im RLV nichts mehr.';
+ $("stufe").innerHTML=st+" Die Grenzen (125, 170 und 200 Prozent der durchschnittlichen Fachgruppen-Fallzahl 2025) gelten laut HVM für den einzelnen Arzt.";
+ var a=v("a26");
+ if(a>0){var dd=r.tot-a,pc=dd/a*100,sg=dd>=0?"+":"−";$("vgl").innerHTML='<div style="margin:10px 0;padding:10px 12px;border-radius:4px;background:var(--soft)">Gegenüber heute (<b>'+eur(a)+'</b>): <b class="'+(dd<0?"warn":"")+'">'+sg+eur(Math.abs(dd))+'</b> ('+sg+Math.abs(pc).toFixed(1).replace(".",",")+' %) je Quartal, rund '+eur(Math.abs(dd)*4)+' im Jahr</div>'}else $("vgl").innerHTML="";
+ if(r.N>0){var d=calc(1+100/r.N).tot-r.tot;$("grenz").innerHTML='<div class="big">'+eur(d/100)+'</div><div style="color:var(--mut)">je zusätzlichem Fall, bei 100 Fällen mehr '+eur(d)+' pro Quartal</div>'}else $("grenz").textContent="";
+}
+document.querySelectorAll("input").forEach(function(e){e.addEventListener("input",run);e.addEventListener("change",run)});
+run();
+</script>
+</body>
+</html>

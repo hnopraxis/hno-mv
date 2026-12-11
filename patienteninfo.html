@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patienteninformation HNO-Praxis: Vorlagen</title>
+<meta name="claude:search" content="Zwei Textvorlagen für Patienteninformationen einer HNO-Praxis: Aushang zu Budget und Terminen ab 2027 und Aushang zu Wunschleistungen. Man liest den Text und kopiert ihn per Schaltfläche in Word. Schlichte Seite mit zwei Textkarten.">
+<style>
+:root{--teal:#007E85;--navy:#17354D;--gray:#526575;--light:#EEF4F5;--bg:#fff}
+@media (prefers-color-scheme:dark){:root{--teal:#4FC3CA;--navy:#E6EEF4;--gray:#B4C2CE;--light:#1B2A35;--bg:#0F1A22}}
+body{margin:0;background:var(--bg);color:var(--gray);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}
+h1{color:var(--navy);font-size:26px;margin:0 0 6px} h2{color:var(--navy);font-size:22px;margin:4px 0 12px} h3{color:var(--navy);font-size:17px;margin:18px 0 4px}
+.k{color:var(--teal);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px;margin:34px 0 0}
+.card{background:var(--light);border-top:4px solid var(--teal);padding:8px 20px 14px;border-radius:4px}
+.s{font-size:13px} ul{padding-left:20px}
+button{margin-top:12px;background:var(--teal);color:#fff;border:0;border-radius:6px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer}
+.ok{color:var(--teal);font-weight:600;margin-left:8px} .note{font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body><main>
+<h1>Patienteninformation für die HNO-Praxis</h1>
+<p class="note">Zwei Textvorlagen zum Auslegen in der Praxis. Text kopieren, in Word einfügen, Praxisdaten eintragen und Formulierungen prüfen. Entwurf, Stand Dezember 2026.</p>
+<section id="flyer1"><p class="k">Vorlage 1: Budget und Termine</p><h2>Ihre HNO-Versorgung ab 2027</h2><div class="card" id="t1"><p>Die Krankenkassen müssen sparen. Das betrifft auch unsere Praxis.</p><h3>Was ändert sich?</h3><ul><li>Mehrere Zuschläge für Praxen fallen weg.</li><li>Ist in einem Quartal die vorgesehene Behandlungsmenge erreicht, zahlt die Kasse jede weitere Behandlung nur noch teilweise.</li><li>Deshalb müssen wir Zeit und Termine genauer einteilen. Wartezeiten können länger werden.</li></ul><h3>Was bleibt gleich?</h3><ul><li>Dringende Beschwerden haben Vorrang.</li><li>Medizinisch notwendige Kassenleistungen bleiben Kassenleistungen. Sie zahlen nicht privat, nur weil das Budget der Praxis ausgeschöpft ist.</li><li>Wunschleistungen (Selbstzahlerleistungen, auch IGeL genannt) sind freiwillig. Wir vereinbaren sie nur auf Ihren ausdrücklichen Wunsch und nennen vorher die Kosten.</li></ul><h3>So helfen Sie uns</h3><ul><li>Schildern Sie Ihre Beschwerden beim Termin möglichst genau. Melden Sie plötzliche Verschlechterungen sofort.</li><li>Sagen Sie Termine, die Sie nicht wahrnehmen können, bitte früh ab.</li></ul><p><strong>Notfall: 112. Bereitschaftsdienst außerhalb der Sprechzeiten: 116117.</strong></p><p>[Praxisname, Anschrift, Telefon]</p><p class="s">Stand: Dezember 2026. Allgemeine Patienteninformation, keine individuelle Leistungs- oder Rechtsberatung. Fragen zur Abrechnung beantwortet Ihre Krankenkasse.</p></div><button type="button" data-t="t1">Text kopieren</button> <span class="ok" id="ok1"></span></section><section id="flyer2"><p class="k">Vorlage 2: Wunschleistungen</p><h2>Zusätzliche Leistungen auf eigenen Wunsch</h2><div class="card" id="t2"><p>Neben der Kassenversorgung bieten wir Leistungen an, die Sie selbst wünschen und bezahlen. Wir beraten Sie offen und ohne Verpflichtung.</p><h3>Was kommt infrage?</h3><ul><li>Zusätzliche Vorsorge- oder Wunschuntersuchungen, zum Beispiel ein Riechtest.</li><li>Ob ein Angebot für Sie sinnvoll ist, besprechen wir persönlich.</li></ul><h3>Was kostet das?</h3><ul><li>Vorab informieren wir Sie über Art und voraussichtliche Kosten und vereinbaren die Leistung schriftlich.</li><li>Die Abrechnung erfolgt nach der Gebührenordnung für Ärzte (GOÄ). Sie entscheiden frei.</li></ul><h3>Was gilt für notwendige Leistungen?</h3><ul><li>Was Ihnen als gesetzlich Versicherte zusteht, bleibt Kassenleistung, auch wenn das Budget der Praxis knapp ist.</li><li>Eine Zusatzleistung verschafft keinen früheren Termin für notwendige Kassenleistungen.</li></ul><h3>So gehen Sie vor</h3><ul><li>Sprechen Sie unser Praxisteam an. Wir erklären, was verfügbar ist und ob es für Sie geeignet ist.</li></ul><p>[Praxisname, Anschrift, Telefon]</p><p class="s">Stand: Dezember 2026. Ein Selbstzahlerangebot ersetzt keine erforderliche Kassenversorgung.</p></div><button type="button" data-t="t2">Text kopieren</button> <span class="ok" id="ok2"></span></section>
+<script>
+document.querySelectorAll("button[data-t]").forEach(function(b){b.addEventListener("click",function(){
+ var el=document.getElementById(b.dataset.t),i=b.dataset.t.slice(1),ok=document.getElementById("ok"+i);
+ var txt=el.innerText;
+ function done(m){ok.textContent=m}
+ function sel(){try{var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);done("Text markiert, bitte kopieren")}catch(x){done("Bitte Text selbst markieren")}}
+ try{navigator.clipboard.writeText(txt).then(function(){done("Kopiert")},sel)}catch(x){sel()}
+})});
+</script></main></body></html>
